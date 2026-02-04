@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Productivity Timer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Productivity Timer</h1>
+            <p>List your timers in the box below. Use markdown format.</p>
+        </header>
+        <main>
+            <div class="input-section">
+                <textarea id="timer-input" placeholder="e.g.,&#10;[14:30] Team Meeting&#10;[+5m] Quick Break"></textarea>
+                <button id="start-timers">Start Timers</button>
+            </div>
+            <div id="timers-display" class="timers-section">
+                <h2>Active Timers</h2>
+                <ul id="timers-list"></ul>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
