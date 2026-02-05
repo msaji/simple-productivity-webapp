@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
         timersList.innerHTML = '';
 
         const lines = text.split('\n');
-        const timerRegex = /(.*?)s*(.*)/;
+        const timerRegex = /\[(.*?)\]\s*(.*)/;
 
         lines.forEach(line => {
             const match = line.match(timerRegex);
@@ -47,16 +47,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (time.startsWith('+')) {
             // Elapsed time
-            const amount = parseInt(time.slice(1, -1));
-            const unit = time.slice(-1);
             endTime = new Date(now.getTime());
-            if (unit === 'm') {
-                endTime.setMinutes(now.getMinutes() + amount);
-            } else if (unit === 'h') {
-                endTime.setHours(now.getHours() + amount);
-            } else if (unit === 's') {
-                endTime.setSeconds(now.getSeconds() + amount);
+            const timeStr = time.slice(1); // remove '+'
+            let secondsToAdd = 0;
+
+            const hourMatch = timeStr.match(/(\d+)h/);
+            const minMatch = timeStr.match(/(\d+)m/);
+            const secMatch = timeStr.match(/(\d+)s/);
+            const colonMatch = timeStr.match(/(\d+):(\d+)/);
+
+            if (colonMatch) {
+                const hours = parseInt(colonMatch[1], 10);
+                const minutes = parseInt(colonMatch[2], 10);
+                secondsToAdd = (hours * 3600) + (minutes * 60);
+            } else {
+                if (hourMatch) {
+                    secondsToAdd += parseInt(hourMatch[1], 10) * 3600;
+                }
+                if (minMatch) {
+                    secondsToAdd += parseInt(minMatch[1], 10) * 60;
+                }
+                if (secMatch) {
+                    secondsToAdd += parseInt(secMatch[1], 10);
+                }
             }
+
+            endTime.setSeconds(now.getSeconds() + secondsToAdd);
         } else {
             // Specific time
             const [hours, minutes] = time.split(':').map(Number);
